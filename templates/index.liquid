@@ -1,0 +1,74 @@
+{% assign sort_rule = site.settings.sort_rule.value | default: '-published_at' %}
+{% assign pages = site.pages['/'].children_in_list | order_by: sort_rule %}
+
+<div class="flex flex-1 items-center justify-center p-2 sm:p-8">
+  <div class="flex max-w-4xl flex-1 flex-col" data-controller="quote-calendar" data-quote-calendar-quotes-value="">
+    <div id="quotes-data" class="hidden" aria-hidden="true">
+      {% for p in pages %}
+        {% assign date_key = p.slug %}
+        {% assign title_escaped = p.settings.title | escape %}
+        {% assign thumb = p.settings.card_image %}
+        <span
+          data-quote
+          data-date="{{ date_key }}"
+          data-path="{{ p.path }}"
+          data-title="{{ title_escaped }}"
+          data-thumb="{{ thumb }}"
+        ></span>
+      {% endfor %}
+    </div>
+
+    <div class="mb-4 flex flex-shrink-0 flex-wrap items-center justify-between gap-4">
+      <h1 class="text-xl font-semibold text-stone-800 text-center sm:text-left flex-1">{{ 'generic.calendar_title' | t }}</h1>
+      <div class="flex items-center gap-2">
+        <button type="button" data-quote-calendar-target="prevMonth" data-action="click->quote-calendar#prevMonth" class="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm text-stone-600 hover:bg-amber-50" aria-label="{{ 'generic.prev_month' | t }}">‹</button>
+        <span data-quote-calendar-target="monthLabel" class="min-w-[8rem] text-center font-medium text-stone-700"></span>
+        <button type="button" data-quote-calendar-target="nextMonth" data-action="click->quote-calendar#nextMonth" class="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-sm text-stone-600 hover:bg-amber-50" aria-label="{{ 'generic.next_month' | t }}">›</button>
+      </div>
+    </div>
+
+    <div data-quote-calendar-target="calendar" class="calendar flex min-h-0 w-full min-w-0 flex-1 flex-col rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+      <div class="calendar-weekdays grid grid-cols-7 gap-2 text-center text-xs font-medium text-stone-500">
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_sun' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_mon' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_tue' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_wed' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_thu' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_fri' | t }}</div>
+        <div class="calendar-weekday py-2">{{ 'generic.weekday_sat' | t }}</div>
+      </div>
+      <div data-quote-calendar-target="days" class="calendar-days mt-3 min-h-0 min-w-0 flex-1 grid grid-cols-7 gap-2">
+        {% comment %} 由 JS 填充日期格子 {% endcomment %}
+      </div>
+    </div>
+
+    {% comment %} 弹窗：点击某日显示当日金句卡片，支持左右切换前一天/后一天 {% endcomment %}
+    <div data-quote-calendar-target="modal" data-quote-modal-cloak class="quote-modal-overlay fixed inset-0 z-30 hidden flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="{{ 'generic.calendar_title' | t }}">
+      <div class="quote-modal-panel relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl" data-quote-calendar-target="modalPanel">
+        <button type="button" data-quote-calendar-target="modalClose" class="quote-modal-close absolute right-3 top-3 z-20 rounded-full bg-white/95 p-2.5 text-stone-500 shadow-md transition hover:bg-stone-100 hover:text-stone-700" aria-label="{{ 'generic.close' | t }}">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button type="button" data-quote-calendar-target="modalPrev" class="quote-modal-nav quote-modal-nav--prev absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-stone-600 shadow-md transition hover:bg-amber-50 hover:text-stone-800" aria-label="{{ 'generic.prev_day' | t }}">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" data-quote-calendar-target="modalNext" class="quote-modal-nav quote-modal-nav--next absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-stone-600 shadow-md transition hover:bg-amber-50 hover:text-stone-800" aria-label="{{ 'generic.next_day' | t }}">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="quote-modal-body flex min-h-0 flex-1 flex-col overflow-y-auto p-5 pt-14 sm:p-6 sm:pt-14">
+          <div id="quote-modal-frame" class="min-h-[200px]">
+            <p class="py-12 text-center text-stone-400">{{ 'generic.loading' | t }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "首页",
+  "description": "日历视图，每日金句",
+  "thumb_url": "images/theme/preview.svg",
+  "sub_page_templates": ["page"]
+}
+{% endschema %}

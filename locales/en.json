@@ -1,0 +1,23 @@
+{
+  "theme_label": "Daily Quote",
+  "theme_description": "CMS template for daily quote cards. Home shows a calendar; click a day to view that day's quote card.",
+  "generic": {
+    "calendar_title": "Daily Quote",
+    "prev_month": "Prev month",
+    "next_month": "Next month",
+    "weekday_sun": "Sun",
+    "weekday_mon": "Mon",
+    "weekday_tue": "Tue",
+    "weekday_wed": "Wed",
+    "weekday_thu": "Thu",
+    "weekday_fri": "Fri",
+    "weekday_sat": "Sat",
+    "close": "Close",
+    "prev_day": "Previous day",
+    "next_day": "Next day",
+    "view_page": "View page",
+    "back_to_calendar": "Back to calendar",
+    "empty": "No quote",
+    "loading": "Loading…"
+  }
+}

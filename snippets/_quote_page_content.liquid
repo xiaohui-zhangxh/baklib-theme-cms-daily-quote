@@ -1,0 +1,9 @@
+{% comment %} 与 page.liquid 一致的正文结构，供详情页与 turbo_stream 复用 {% endcomment %}
+<article class="daily-quote-article rounded-2xl border border-amber-200/80 bg-white p-6 shadow-sm sm:p-8">
+  {% assign card_img = page.settings.card_image %}
+  <img src="{{ card_img }}" alt="{{ page.settings.title | escape }}" class="w-full object-cover" />
+
+  <div class="ProseMirror prose max-w-none prose-stone focus:outline-none">
+    {{ page.settings.content }}
+  </div>
+</article>

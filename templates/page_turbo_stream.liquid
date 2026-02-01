@@ -1,0 +1,9 @@
+{% response_type "turbo_stream" %}
+{% layout none %}
+<turbo-stream action="replace" target="quote-modal-frame">
+  <template>
+    <div id="quote-modal-frame" class="quote-modal-frame-content min-h-[200px]">
+      {% render 'quote_page_content', page: page %}
+    </div>
+  </template>
+</turbo-stream>

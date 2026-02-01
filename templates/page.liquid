@@ -1,0 +1,33 @@
+{% comment %} 每日金句详情页：与弹窗共用 snippet，保证展示一致 {% endcomment %}
+<div class="daily-quote-page mx-auto max-w-2xl px-4 py-8 sm:px-6">
+  {% render 'quote_page_content', page: page %}
+</div>
+
+{% schema %}
+{
+  "name": "每日金句",
+  "description": "单条金句详情，含卡片图与正文",
+  "thumb_url": "images/theme/page.png",
+  "sub_page_templates": ["page"],
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "t:settings_schema.page.settings.title.label",
+      "info": "金句正文或标题"
+    },
+    {
+      "id": "card_image",
+      "type": "image_picker",
+      "ratio": "1:1",
+      "width": 640,
+      "label": "金句卡片图"
+    },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.page.settings.content.label"
+    }
+  ]
+}
+{% endschema %}

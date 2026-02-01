@@ -1,0 +1,28 @@
+{
+  "settings_schema": {
+    "generic": {
+      "name": "Theme Settings",
+      "settings": {
+        "logo_url": { "label": "Logo" },
+        "slogan": { "label": "Slogan" },
+        "copyright_info": { "label": "Copyright" },
+        "is_allow_header": { "label": "Show header" },
+        "is_allow_footer": { "label": "Show footer" },
+        "head_html": { "label": "Head HTML" }
+      }
+    },
+    "nav": {
+      "settings": {
+        "head_html": { "label": "Head HTML" }
+      }
+    },
+    "page": {
+      "settings": {
+        "title": { "label": "Title", "info": "Quote or title" },
+        "description": { "label": "Description" },
+        "thumb_image_url": { "label": "Cover image" },
+        "content": { "label": "Content" }
+      }
+    }
+  }
+}

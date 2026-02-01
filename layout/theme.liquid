@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="{{ site.language }}">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% meta_tags %}
+    {{ 'css/main.css' | asset_url | stylesheet_tag: data-turbo-track: 'reload' }}
+    <style type="text/css">[x-cloak],[data-quote-modal-cloak]{display:none!important}</style>
+    {{ 'javascripts/main.js' | asset_url | script_tag: defer: true, data-turbo-track: 'reload' }}
+    {{ site.settings.head_html }}
+  </head>
+  <body class="antialiased bg-stone-50 text-stone-700 min-h-screen grid grid-rows-[1fr_auto]">
+    <main class="flex flex-col flex-1">
+      {{ content_for_layout }}
+    </main>
+    {% if site.settings.is_allow_footer %}
+      {% render 'footer' %}
+    {% endif %}
+  </body>
+</html>

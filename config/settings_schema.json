@@ -1,0 +1,80 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "daily_quote",
+    "theme_label": "t:theme_label",
+    "theme_description": "t:theme_description",
+    "theme_version": "0.1.0",
+    "theme_scope": "cms",
+    "theme_author": "Baklib",
+    "theme_thumb_url": "images/theme/thumb.svg",
+    "theme_preview_images": [
+      "images/theme/thumb.svg",
+      "images/theme/preview.svg"
+    ],
+    "theme_languages": [
+      { "name": "中文简体", "value": "zh-CN" },
+      { "name": "English", "value": "en-US" }
+    ],
+    "recommendations": {
+      "initial_pages": {
+        "default": {
+          "name": "每日金句",
+          "default": true,
+          "pages": []
+        }
+      }
+    }
+  },
+  {
+    "name": "t:settings_schema.generic.name",
+    "settings": [
+      {
+        "id": "logo_url",
+        "type": "image_picker",
+        "ratio": "3:1",
+        "width": 150,
+        "label": "t:settings_schema.generic.settings.logo_url.label"
+      },
+      {
+        "id": "slogan",
+        "type": "text",
+        "label": "t:settings_schema.generic.settings.slogan.label",
+        "default": "每日一句，点亮生活"
+      },
+      {
+        "id": "copyright_info",
+        "type": "text",
+        "label": "t:settings_schema.generic.settings.copyright_info.label"
+      },
+      {
+        "id": "sort_rule",
+        "type": "select",
+        "label": "金句列表排序",
+        "choices": [
+          {"label": "按发布日期倒序", "value": "-published_at"},
+          {"label": "按发布日期正序", "value": "published_at"}
+        ],
+        "default": "-published_at"
+      },
+      {
+        "id": "is_allow_header",
+        "type": "checkbox",
+        "label": "t:settings_schema.generic.settings.is_allow_header.label",
+        "default": true
+      },
+      {
+        "id": "is_allow_footer",
+        "type": "checkbox",
+        "label": "t:settings_schema.generic.settings.is_allow_footer.label",
+        "default": true
+      },
+      {
+        "id": "head_html",
+        "type": "html",
+        "label": "t:settings_schema.nav.settings.head_html.label",
+        "rows": 5
+      }
+    ]
+  }
+]

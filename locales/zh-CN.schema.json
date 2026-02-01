@@ -1,0 +1,28 @@
+{
+  "settings_schema": {
+    "generic": {
+      "name": "主题设置",
+      "settings": {
+        "logo_url": { "label": "Logo" },
+        "slogan": { "label": "标语" },
+        "copyright_info": { "label": "版权信息" },
+        "is_allow_header": { "label": "显示页头" },
+        "is_allow_footer": { "label": "显示页脚" },
+        "head_html": { "label": "Head HTML" }
+      }
+    },
+    "nav": {
+      "settings": {
+        "head_html": { "label": "Head HTML" }
+      }
+    },
+    "page": {
+      "settings": {
+        "title": { "label": "标题", "info": "金句正文或标题" },
+        "description": { "label": "摘要" },
+        "thumb_image_url": { "label": "封面图" },
+        "content": { "label": "正文" }
+      }
+    }
+  }
+}

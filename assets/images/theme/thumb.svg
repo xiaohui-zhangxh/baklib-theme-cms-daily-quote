@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FEF3C7"/>
+      <stop offset="100%" style="stop-color:#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FEF9C3"/>
+      <stop offset="100%" style="stop-color:#FDE047"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="16" fill="url(#bg)"/>
+  <!-- å†F -->
+  <rect x="18" y="14" width="84" height="72" rx="6" fill="white" stroke="#F59E0B" stroke-width="2"/>
+  <!-- å†4è -->
+  <rect x="18" y="14" width="84" height="20" rx="6" fill="#F59E0B"/>
+  <rect x="18" y="28" width="84" height="6" fill="#F59E0B"/>
+  <!-- Q<¿ -->
+  <line x1="32" y1="40" x2="88" y2="40" stroke="#FCD34D" stroke-width="1"/>
+  <line x1="50" y1="40" x2="50" y2="80" stroke="#FCD34D" stroke-width="1"/>
+  <line x1="70" y1="40" x2="70" y2="80" stroke="#FCD34D" stroke-width="1"/>
+  <!-- ÑåaG -->
+  <rect x="26" y="48" width="68" height="32" rx="4" fill="url(#card)" stroke="#D97706" stroke-width="1.5"/>
+  <path d="M38 62 L38 58 L42 58 L42 62 Z M46 62 L46 58 L58 58 L58 62 Z" fill="#B45309" opacity="0.8"/>
+  <circle cx="92" cy="64" r="8" fill="#F59E0B"/>
+  <path d="M88 64 L92 68 L96 64" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

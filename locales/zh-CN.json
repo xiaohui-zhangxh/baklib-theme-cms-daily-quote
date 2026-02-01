@@ -1,0 +1,23 @@
+{
+  "theme_label": "每日金句",
+  "theme_description": "用于发布每日金句卡片的 CMS 模板，首页为日历视图，点击日期可查看当日金句卡片。",
+  "generic": {
+    "calendar_title": "每日金句",
+    "prev_month": "上一月",
+    "next_month": "下一月",
+    "weekday_sun": "日",
+    "weekday_mon": "一",
+    "weekday_tue": "二",
+    "weekday_wed": "三",
+    "weekday_thu": "四",
+    "weekday_fri": "五",
+    "weekday_sat": "六",
+    "close": "关闭",
+    "prev_day": "前一天",
+    "next_day": "后一天",
+    "view_page": "查看详情",
+    "back_to_calendar": "返回日历",
+    "empty": "暂无金句",
+    "loading": "加载中…"
+  }
+}
